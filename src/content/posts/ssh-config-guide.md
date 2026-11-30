@@ -98,9 +98,6 @@ Host 192.168.18.253
 | `IdentityFile` | 用哪把私钥 |
 | `IdentitiesOnly yes` | 只使用这里指定的私钥，避免 agent 里其他密钥抢先匹配 |
 
-> [!TIP]
-> 你原来的配置里没有 `IdentitiesOnly yes`。密钥一多，SSH 可能拿错钥匙，表现就是莫名其妙 `Permission denied`。建议每块都补上。
-
 ## 三、测试连接
 
 ```bash
