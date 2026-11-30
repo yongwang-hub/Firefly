@@ -101,17 +101,6 @@ Host 192.168.18.253
 > [!TIP]
 > 你原来的配置里没有 `IdentitiesOnly yes`。密钥一多，SSH 可能拿错钥匙，表现就是莫名其妙 `Permission denied`。建议每块都补上。
 
-### 日常用法
-
-配好之后，用法完全不变：
-
-```bash
-git clone git@github.com:用户名/仓库.git
-git clone git@192.168.45.211:组名/仓库.git
-```
-
-不用写 `-i`，不用记私钥路径。
-
 ## 三、测试连接
 
 ```bash
