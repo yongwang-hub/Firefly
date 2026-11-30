@@ -39,12 +39,12 @@ const recentPosts = posts.slice(0, 6);
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <code class="bg-(--card-bg) px-3 py-2 rounded-lg text-sm font-mono text-75 border border-(--line-divider) break-all">
-                        {Astro.site}atom.xml
+                        {new URL(`${import.meta.env.BASE_URL}atom.xml`, Astro.site).href}
                     </code>
                     <button
                         id="copy-atom-btn"
                         class="px-4 py-2 bg-(--primary) text-white rounded-lg hover:opacity-80 transition-all duration-200 font-medium text-sm whitespace-nowrap"
-                        data-url={`${Astro.site}atom.xml`}
+                        data-url={new URL(`${import.meta.env.BASE_URL}atom.xml`, Astro.site).href}
                         data-copied-text={i18n(I18nKey.atomCopied)}
                         data-failed-text={i18n(I18nKey.rssCopyFailed)}
                     >
