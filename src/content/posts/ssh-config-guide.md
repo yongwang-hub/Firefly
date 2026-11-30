@@ -55,24 +55,7 @@ ssh-keygen -t ed25519 -C "办公电脑" -f ~/.ssh/gitlab_18_253
 >
 > `-f` 的文件名也可以随意改，只要 config 里的 `IdentityFile` 对得上。用「平台 + IP 后两段」命名（`github`、`gitlab_45_211`、`gitlab_18_253`），两台 GitLab 一眼就能分清。
 
-## 二、把公钥贴到平台上
-
-## 三、测试连接
-
-```bash
-ssh -T git@github.com
-ssh -T git@192.168.45.211
-```
-
-GitHub 成功会显示 `Hi 用户名! You've successfully authenticated...`，GitLab 会显示 `Welcome to GitLab`。
-
-失败时加 `-v` 看具体用了哪把密钥：
-
-```bash
-ssh -vT git@github.com
-```
-
-## 四、多平台密钥配置
+## 二、多平台密钥配置
 
 位置：
 
@@ -129,7 +112,22 @@ git clone git@192.168.45.211:组名/仓库.git
 
 不用写 `-i`，不用记私钥路径。
 
-## 五、常见问题
+## 三、测试连接
+
+```bash
+ssh -T git@github.com
+ssh -T git@192.168.45.211
+```
+
+GitHub 成功会显示 `Hi 用户名! You've successfully authenticated...`，GitLab 会显示 `Welcome to GitLab`。
+
+失败时加 `-v` 看具体用了哪把密钥：
+
+```bash
+ssh -vT git@github.com
+```
+
+## 四、常见问题
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
@@ -138,8 +136,3 @@ git clone git@192.168.45.211:组名/仓库.git
 | `bad permissions` | 私钥权限太开放（Linux/WSL） | `chmod 600 ~/.ssh/私钥名` |
 | config 不生效 | 存成了 `config.txt`，或目录不对 | 确认是 `C:\Users\当前用户\.ssh\config` |
 | 改了配置没反应 | 参数写错或缩进混乱 | 参数用空格缩进即可，但每行只写一个 `键 值` |
-
-## 六、两点提醒
-
-1. **先脱敏再公开**：上面的 IP 和用户名是实际环境，写进公开博客前建议换成占位符（如 `192.168.1.10`），避免暴露内网结构。
-2. **私钥不外传**：不提交仓库、不发聊天工具；换电脑就重新生成一对，旧的从平台删掉。
